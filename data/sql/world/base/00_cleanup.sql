@@ -492,3 +492,23 @@ UPDATE `creature_template` SET `flags_extra` = `flags_extra` & ~536870912 WHERE 
 
 -- Royal Guard: older versions of quest_the_masquerade.sql gave them the module's ScriptName, which replaces their SmartAI; remove it
 UPDATE `creature_template` SET `ScriptName` = '' WHERE `entry` = 1756 AND `ScriptName` = 'npc_royal_stormwind_guard';
+
+-- vanilla_creatures.sql was editing several creatures in the wotlk version of naxxramas and icc, this reverts those changes
+UPDATE `creature_template` SET `minlevel` = 80, `maxlevel` = 80, `speed_run` = 1.28968, `detection_range` = 20.0, `DamageModifier` = 23.8, `HealthModifier` = 50.0 WHERE `entry` = 10404; /*  Pustulating Horror  */
+UPDATE `creature_template` SET `minlevel` = 83, `maxlevel` = 83, `DamageModifier` = 35.0, `HealthModifier` = 60.0, `ArmorModifier` = 1.0, `BaseAttackTime` = 2000, `RangeAttackTime` = 2000 WHERE `entry` = 15929; /*  Stalagg  */
+UPDATE `creature_template` SET `minlevel` = 83, `maxlevel` = 83, `DamageModifier` = 35.0, `HealthModifier` = 60.0, `ArmorModifier` = 1.0, `BaseAttackTime` = 2000, `RangeAttackTime` = 2000 WHERE `entry` = 15930; /*  Feugen  */
+UPDATE `creature_template` SET `minlevel` = 81, `maxlevel` = 81, `speed_walk` = 0.8, `DamageModifier` = 2.0, `HealthModifier` = 2.0, `RangeAttackTime` = 2000 WHERE `entry` = 16390; /*  Deathchill Servant  */
+UPDATE `creature_template` SET `minlevel` = 81, `maxlevel` = 81, `DamageModifier` = 7.5, `HealthModifier` = 16.0, `RangeAttackTime` = 2000, `unit_class` = 8 WHERE `entry` = 16505; /*  Naxxramas Follower  */
+UPDATE `creature_template` SET `minlevel` = 81, `maxlevel` = 81, `DamageModifier` = 7.5, `HealthModifier` = 8.0, `RangeAttackTime` = 2000 WHERE `entry` = 16506; /*  Naxxramas Worshipper  */
+UPDATE `creature_template` SET `minlevel` = 80, `maxlevel` = 80, `speed_walk` = 0.83333, `DamageModifier` = 1.0, `HealthModifier` = 1.0, `RangeAttackTime` = 2000 WHERE `entry` = 16698; /*  Corpse Scarab  */
+
+-- AC changed the formation for Morna in Silithus, making sure IP overrides it again.
+SET @CGUID    := 651000;
+DELETE FROM `creature_formations` WHERE `leaderGUID` = 43201;
+INSERT INTO `creature_formations` (`leaderGUID`, `memberGUID`, `dist`, `angle`, `groupAI`, `point_1`, `point_2`) VALUES 
+(43201, 43201, 0, 0, 515, 0, 0),
+(43201, @CGUID+11, 4, 150, 515, 0, 0),
+(43201, @CGUID+12, 4, 210, 515, 0, 0),
+(43201, @CGUID+13, 8, 150, 515, 0, 0),
+(43201, @CGUID+14, 8, 180, 515, 0, 0),
+(43201, @CGUID+15, 8, 210, 515, 0, 0);
